@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+<style>
+  body {
+    margin:0;
+    padding:0;
+    text-align: center;
+    font-family: 'Comic Sans MS', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffcccc, #ff99cc);
+    animation: bgPulse 3s infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    0% { background: linear-gradient(135deg, #ffcccc, #ff99cc); }
+    100% { background: linear-gradient(135deg, #ff99cc, #ff6699); }
+  }
+
+  h1 {
+    color: #ff0066;
+    margin-top: 50px;
+    font-size: 3em;
+    text-shadow: 2px 2px #fff;
+  }
+
+  p {
+    font-size: 1.5em;
+    color: #990033;
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 20px;
+    margin: 20px;
+    background: #ff6699;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    background: #ff3366;
+    transform: scale(1.1);
+  }
+
+  /* Heart style */
+  .heart {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: red;
+    transform: rotate(-45deg);
+    animation: float 4s linear infinite;
+    opacity: 0.8;
+  }
+  .heart:before, .heart:after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: red;
+    border-radius: 50%;
+  }
+  .heart:before { top: -12.5px; left: 0; }
+  .heart:after { left: 12.5px; top: 0; }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(-45deg); opacity:1; }
+    100% { transform: translateY(-700px) rotate(-45deg); opacity:0; }
+  }
+
+  /* Confetti style */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ffcc00;
+    opacity: 0.9;
+    transform: rotate(45deg);
+    animation: confettiFall 3s linear infinite;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(45deg); opacity:1; }
+    100% { transform: translateY(700px) rotate(405deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Hey Babe 😘</h1>
+<p>Will you be my Valentine?</p>
+
+<button onclick="chooseYes()">Yes</button>
+<button onclick="chooseNo()">No</button>
+
+<audio id="loveSong" src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" preload="auto" loop></audio>
+
+<script>
+function chooseNo() {
+  alert("Tanginamo aray ko 😆");
+}
+
+function chooseYes() {
+  const music = document.getElementById('loveSong');
+  music.play();
+
+  alert("I love u so much, we gon have some madness and badness 💖");
+
+  // Continuous hearts and confetti
+  setInterval(() => {
+    let heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = 2 + Math.random()*3 + 's';
+    heart.style.width = 20 + Math.random()*25 + 'px';
+    heart.style.height = heart.style.width;
+    document.body.appendChild(heart);
+    setTimeout(()=> heart.remove(), 5000);
+  }, 300);
+
+  setInterval(() => {
+    let confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.backgroundColor = ['#ff0','#f0f','#0ff','#fff','#ff6699'][Math.floor(Math.random()*5)];
+    confetti.style.animationDuration = 2 + Math.random()*3 + 's';
+    document.body.appendChild(confetti);
+    setTimeout(()=> confetti.remove(), 5000);
+  }, 150);
+}
+</script>
+
+</body>
+</html>
